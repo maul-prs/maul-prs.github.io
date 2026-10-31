@@ -1,0 +1,35 @@
+{
+  "id": "1793417176856",
+  "slug": "no-more-mr-nice-guy",
+  "status": "active",
+  "title": "No More Mr. Nice Guy",
+  "type": "Book Summary",
+  "categories": [
+    "Psychology",
+    "Men",
+    "Relationships",
+    "Self-Development",
+    "Masculinity",
+    "Boundaries",
+    "Confidence",
+    "Intimacy"
+  ],
+  "date": "31 Oktober 2026",
+  "dateISO": "2026-10-31",
+  "coreMessage": "Kenapa pria yang selalu baik justru sering tidak bahagia? Cara berhenti mencari persetujuan dan mulai mendapatkan yang kamu inginkan.",
+  "bookData": {
+    "bookTitle": "No More Mr. Nice Guy",
+    "bookAuthor": "Robert A. Glover",
+    "bookYear": "2000",
+    "bookMainCategory": "Book Summary",
+    "bookCore": "Kenapa pria yang selalu baik justru sering tidak bahagia? Cara berhenti mencari persetujuan dan mulai mendapatkan yang kamu inginkan.",
+    "bookReadTime": "22"
+  },
+  "cover": "images/cover-no-more-mr-nice-guy-1793417176841.jpg",
+  "en": {
+    "title": "No More Mr. Nice Guy",
+    "coreMessage": "Why are the men who are always nice so often unhappy? How to stop seeking approval and start getting what you want.",
+    "ogImage": "images/og-no-more-mr-nice-guy-en.jpg"
+  },
+  "ogImage": "images/og-no-more-mr-nice-guy.jpg"
+}

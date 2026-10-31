@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No More Mr. Nice Guy — Rangkuman</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:28px 20px 60px}
+.rangkuman{--pri:#F2766B;--acc:#F6B93B;--txt:#F1F1EE;--mut:#C2C6CE;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.16);--red:#F28B82;--green:#7ED9A4;--blue:#86B8F5;font-family:Lora,Georgia,serif;color:var(--txt);background:transparent;line-height:1.85;font-size:1.05rem;margin:0;padding:0}
+.rangkuman *{box-sizing:border-box}
+.rangkuman p{margin:0 0 1.1em}
+.rangkuman strong{color:#fff}
+.rangkuman h2{font-family:Poppins,sans-serif;font-weight:700;font-size:1.55rem;line-height:1.3;color:var(--acc);margin:2.6em 0 .9em;padding:.7em 0 .5em;border-top:3px solid var(--pri)}
+.rangkuman h3{font-family:Poppins,sans-serif;font-weight:600;font-size:1.1rem;color:var(--pri);margin:1.9em 0 .6em;padding-left:.8em;border-left:4px solid var(--pri)}
+.rangkuman .hook{font-size:1.25rem;line-height:1.7;font-style:italic;border-left:6px solid var(--acc);background:var(--card);padding:1.1em 1.3em;border-radius:0 12px 12px 0;margin:0 0 1.6em}
+.rangkuman .pull{position:relative;background:#16100f;border:1px solid var(--line);border-radius:14px;padding:2.2em 1.6em 1.4em;margin:2em 0;font-size:1.2rem;line-height:1.6;font-style:italic;color:#fff}
+.rangkuman .pull::before{content:"\201C";position:absolute;top:-.05em;left:.25em;font-family:Poppins,sans-serif;font-size:4.5rem;line-height:1;color:var(--acc)}
+.rangkuman .pull cite{display:block;margin-top:.8em;font-family:Poppins,sans-serif;font-style:normal;font-size:.85rem;color:var(--mut)}
+.rangkuman .callout{border-left:5px solid var(--pri);background:var(--card);border-radius:0 12px 12px 0;padding:1em 1.2em;margin:1.4em 0}
+.rangkuman .callout.amber{border-left-color:var(--acc)}
+.rangkuman .callout.red{border-left-color:var(--red)}
+.rangkuman .callout.green{border-left-color:var(--green)}
+.rangkuman .callout.blue{border-left-color:var(--blue)}
+.rangkuman .callout .ct{display:block;font-family:Poppins,sans-serif;font-weight:600;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.35em;color:#fff}
+.rangkuman .callout p:last-child{margin-bottom:0}
+.rangkuman .ambil{margin:1.1em 0 1.6em;padding:.9em 1.2em;border:1px dashed var(--acc);border-radius:12px}
+.rangkuman .ambil strong{font-family:Poppins,sans-serif;color:var(--acc);font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+.rangkuman .alur{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:1.3em 0;font-family:Poppins,sans-serif;font-size:.88rem}
+.rangkuman .alur span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.35em 1em;color:#fff}
+.rangkuman .alur span.api{border-color:var(--pri);color:var(--pri)}
+.rangkuman .alur i{font-style:normal;color:var(--acc)}
+.rangkuman .enam{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.4em 0}
+.rangkuman .enam .sel{background:var(--card);border-radius:12px;padding:.9em 1em;border-top:4px solid var(--pri)}
+.rangkuman .enam .sel.k{border-top-color:var(--acc)}
+.rangkuman .enam .sel b{display:block;font-family:Poppins,sans-serif;font-size:.9rem;color:#fff;margin-bottom:.3em}
+.rangkuman .enam .sel span{font-size:.92rem;line-height:1.6;color:var(--mut)}
+.rangkuman .tabel-wrap{overflow-x:auto;margin:1.4em 0}
+.rangkuman table.cmp{width:100%;border-collapse:collapse;min-width:520px;font-size:.98rem;line-height:1.6}
+.rangkuman table.cmp th{font-family:Poppins,sans-serif;text-align:left;background:#16100f;color:var(--acc);padding:.8em 1em;border-bottom:2px solid var(--acc)}
+.rangkuman table.cmp td{padding:.75em 1em;border-bottom:1px solid var(--line);vertical-align:top}
+.rangkuman table.cmp td:first-child{font-family:Poppins,sans-serif;font-weight:600;color:#fff;width:22%}
+.rangkuman table.cmp td:last-child{color:var(--pri)}
+.rangkuman ol.pertanyaan{list-style:none;counter-reset:q;padding:0;margin:1.2em 0}
+.rangkuman ol.pertanyaan li{counter-increment:q;position:relative;background:var(--card);border-radius:12px;padding:1em 1.2em 1em 4em;margin-bottom:12px}
+.rangkuman ol.pertanyaan li::before{content:counter(q);position:absolute;left:1em;top:.85em;width:2em;height:2em;border-radius:50%;background:var(--acc);color:#111;font-family:Poppins,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rangkuman .penutup{background:linear-gradient(135deg,rgba(242,118,107,.18),rgba(246,185,59,.18));border:1px solid var(--line);border-radius:16px;padding:1.6em 1.6em 1.3em;margin-top:1em}
+.rangkuman .penutup p:last-child{margin-bottom:0}
+.rangkuman .penutup .kutip{margin-top:1.2em;padding-top:1em;border-top:1px solid var(--line);font-size:1.15rem;font-style:italic;color:#fff}
+.rangkuman .penutup .kutip cite{display:block;margin-top:.4em;font-family:Poppins,sans-serif;font-style:normal;font-size:.85rem;color:var(--acc)}
+@media (max-width:600px){.rangkuman .enam{grid-template-columns:1fr 1fr}.rangkuman h2{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="rangkuman">
+
+<div class="hook">Lars, seorang eksekutif, datang ke konseling atas dorongan istrinya. Pekerjaannya bagus, rumahnya nyaman, keluarganya utuh, tetapi ia tak pernah bahagia, sulit tidur, dan sering migrain. Ia diam-diam sering membayangkan “membuang semuanya” dan menghilang ke negeri lain, lalu merasa bersalah. Saat sang terapis bertanya, “Apa yang kamu lakukan untuk dirimu sendiri?”, Lars menjawab dengan bingung, “Tidak banyak, kurasa.”</div>
+
+<h2>Pengantar: Sindrom Nice Guy</h2>
+<p>Robert Glover, psikoterapis, menyebut mereka <strong>Nice Guys</strong>: pria yang dikondisikan sejak kecil untuk mencari persetujuan orang lain. Mereka cemas ingin terlihat baik dan melakukan hal yang “benar”, paling senang saat membuat orang lain senang, dan menghindari konflik habis-habisan. Inti keyakinan mereka: <strong>kalau aku baik, aku akan dicintai, kebutuhanku terpenuhi, dan hidupku bebas masalah.</strong> Sayangnya itu mitos. Ketika strategi ini gagal, mereka justru mengulangnya lebih keras, lalu menumpuk rasa tak berdaya dan dendam. Karena itu, Nice Guys sering kali tidak benar-benar “nice”.</p>
+<p>Glover sendiri pernah menjadi “pria baru yang sensitif” dan bangga akan itu, tetapi tak bahagia. Dari pengalamannya dan puluhan pria di praktiknya lahirlah buku ini, berikut kelompok pria yang ia pandu.</p>
+<div class="enam">
+<div class="sel"><b>Pemberi</b><span>Memberi agar dicintai.</span></div>
+<div class="sel"><b>Memperbaiki</b><span>Mengasuh dan menyelesaikan masalah orang.</span></div>
+<div class="sel"><b>Cari persetujuan</b><span>Setiap tindakan dihitung agar disukai.</span></div>
+<div class="sel"><b>Hindari konflik</b><span>Menjaga suasana tetap tenang.</span></div>
+<div class="sel"><b>Sembunyikan salah</b><span>Takut dimarahi atau ditinggal.</span></div>
+<div class="sel"><b>Tekan perasaan</b><span>Menganalisis, bukan merasakan.</span></div>
+</div>
+<div class="callout blue"><span class="ct">Catatan sudut pandang</span><p>Buku ini ditulis untuk pria dan memakai bahasa yang lugas, bahkan kasar (misalnya sebutan “wimp”). Beberapa gagasannya, seperti “monogami pada ibu”, bersifat tafsir terapis, bukan temuan ilmiah baku. Ambil yang bermanfaat, dan cari bantuan profesional bila masalahnya berat.</p></div>
+<div class="ambil"><strong>Pelajaran:</strong> Sikap baik yang dilakukan demi dicintai bukan kebaikan sejati. Ia tawar-menawar tersembunyi.</div>
+
+<h2>Bagian 1: Dari Mana Nice Guy Berasal</h2>
+
+<h3>Bab 1: Sindrom Nice Guy</h3>
+<p>Mengapa orang menyembunyikan sebagian dirinya dan berusaha menjadi sesuatu yang lain? Glover menjawab di bab berikutnya, tetapi bab ini memaparkan gejalanya. Nice Guys lebih nyaman bergaul dengan wanita daripada pria, sering ingin berbeda 180 derajat dari ayah mereka, sulit mendahulukan kebutuhan sendiri, dan menjadikan pasangan sebagai pusat emosinya: mereka hanya bahagia bila pasangannya bahagia. Mereka juga sering <strong>memberi untuk mendapat</strong>, mengharapkan balasan yang tak pernah mereka katakan.</p>
+<div class="ambil"><strong>Pelajaran:</strong> Kalau kamu memberi lalu kecewa karena tak dibalas, mungkin kamu memberi untuk mendapat.</div>
+
+<h3>Bab 2: Terbentuknya Seorang Nice Guy</h3>
+<p>Jawaban Glover: karena bagi seorang anak laki-laki, <strong>tidak terasa aman atau diterima untuk menjadi dirinya apa adanya</strong>. Anak itu menyimpulkan bahwa menjadi dirinya pasti buruk atau berbahaya. Maka ia mengembangkan tiga mekanisme bertahan hidup:</p>
+<div class="alur"><span>Tampak tanpa kebutuhan</span><i>→</i><span class="api">Mengasuh orang lain</span><i>→</i><span>Kontrak tersembunyi</span></div>
+<p>Anak merasa kebutuhannya membuat orang pergi, jadi ia berusaha “tak butuh apa-apa”. Di balik itu, semua Nice Guys sebenarnya sangat membutuhkan, sehingga mereka mencari pemenuhan dengan cara tak langsung, tak jelas, manipulatif, dan mengontrol.</p>
+<div class="ambil"><strong>Pelajaran:</strong> Pola yang dulu menyelamatkanmu saat kecil bisa menjadi penjara saat dewasa.</div>
+
+<h2>Bagian 2: Menjadi Dirimu Sendiri</h2>
+
+<h3>Bab 3: Puaskan Satu-Satunya Orang yang Penting</h3>
+<div class="pull">…berakhir tak menyenangkan siapa pun, termasuk diri mereka sendiri.<cite>Robert Glover, Bab 3</cite></div>
+<p>Todd, 30 tahun, mengaku, “Aku bunglon.” Dengan teman pintar ia bicara cerdas, dengan ibunya jadi anak penyayang, dengan atasannya bicara olahraga, dengan rekan kerja ia ikut memaki. “Di balik semua itu, aku tak yakin siapa diriku.” Hampir semua yang dilakukan Nice Guy dihitung untuk mendapat persetujuan atau menghindari ketidaksetujuan. Akarnya <strong>rasa malu beracun</strong>: keyakinan bahwa dirinya tidak cukup baik apa adanya.</p>
+<div class="ambil"><strong>Pelajaran:</strong> Latih diri membuat satu keputusan hari ini berdasarkan apa yang <em>kamu</em> inginkan, bukan apa yang akan disukai orang.</div>
+
+<h3>Bab 4: Jadikan Kebutuhanmu Prioritas</h3>
+<p>Nice Guys menjalankan <strong>kontrak tersembunyi</strong>: 1) aku akan melakukan ini untukmu, supaya 2) kamu melakukan itu untukku, dan 3) kita berdua berpura-pura tak sadar ada kontrak. Mengucapkan “aku cinta kamu” hanya agar dibalas “aku juga cinta kamu” adalah contohnya. Salah satu bentuknya adalah <strong>mengasuh berlebihan</strong>: memusatkan perhatian pada masalah orang lain untuk merasa berharga atau menghindari masalah sendiri. Ini berbeda dari <em>peduli</em>.</p>
+<div class="callout green"><span class="ct">Solusinya</span><p>Menjadi “egois dengan benar”: bertanggung jawab atas kebutuhanmu sendiri, mengatakannya langsung, dan membiarkan orang lain memberi.</p></div>
+<div class="ambil"><strong>Pelajaran:</strong> Ganti “aku beri dulu, semoga dibalas” dengan “aku butuh ini, maukah kamu?”.</div>
+
+<h3>Bab 5: Rebut Kembali Kekuatan Pribadimu</h3>
+<p>Glover membuka dengan kisahnya sendiri: dalam pertengkaran, istrinya berteriak, “Kamu cuma pengecut!” Setelah ia menenangkan diri, ia mengakui bahwa itu kata paling akurat pagi itu. Nice Guys cenderung menjadi korban yang lemah karena cara hidup mereka mengorbankan kekuatan pribadi. Lima jalan merebutnya kembali:</p>
+<div class="enam">
+<div class="sel k"><b>Menyerah pada kenyataan</b><span>Berhenti mencoba mengendalikan.</span></div>
+<div class="sel k"><b>Hidup dalam realitas</b><span>Lihat keadaan apa adanya.</span></div>
+<div class="sel k"><b>Ungkapkan perasaan</b><span>Jangan menekan.</span></div>
+<div class="sel k"><b>Hadapi ketakutan</b><span>Ambil risiko yang dihindari.</span></div>
+<div class="sel k"><b>Bangun integritas</b><span>Tindakan sejalan dengan nilai.</span></div>
+</div>
+<div class="ambil"><strong>Pelajaran:</strong> Mulailah dari satu hal kecil: katakan “tidak” pada satu permintaan yang sebenarnya tak ingin kamu penuhi.</div>
+
+<h3>Bab 6: Rebut Kembali Maskulinitasmu</h3>
+<div class="pull">…tidak apa-apa menjadi seorang pria.<cite>Robert Glover, Bab 6</cite></div>
+<p>Glover berpendapat bahwa pria yang lahir setelah Perang Dunia II tumbuh dalam era di mana menjadi pria tak selalu dianggap baik. Dua perubahan menonjol: anak laki-laki terpisah dari ayah dan teladan pria sehat, dan mereka dipaksa mencari persetujuan wanita serta menerima definisi wanita tentang menjadi pria. Akibatnya banyak pria menyembunyikan ciri “jelek” maskulin. Langkah pemulihannya:</p>
+<div class="enam">
+<div class="sel"><b>Terhubung dengan pria</b><span>Bergabung dalam kelompok pria.</span></div>
+<div class="sel"><b>Memperkuat tubuh</b><span>Berolahraga dan jadi kuat.</span></div>
+<div class="sel"><b>Cari teladan sehat</b><span>Pria yang kamu hormati.</span></div>
+<div class="sel k"><b>Tinjau hubungan dengan ayah</b><span>Dan lepas ikatan “monogami pada ibu”.</span></div>
+</div>
+<div class="ambil"><strong>Pelajaran:</strong> Carilah teman pria dan mentor yang sehat, dan jangan menjadikan wanita satu-satunya sumber persetujuanmu.</div>
+
+<h2>Bagian 3: Cinta, Seks, dan Hidup yang Kamu Inginkan</h2>
+
+<h3>Bab 7: Dapatkan Cinta yang Kamu Inginkan</h3>
+<p>Mengapa Nice Guys sulit mendapat cinta yang mereka inginkan? Glover menyebut rasa malu beracun, hubungan tidak sehat yang mereka ciptakan bersama pasangan, pola <strong>menempel atau menjauh</strong> (enmeshment dan avoidance), mengulang pola masa kecil, dan sulit mengakhiri hubungan dengan baik. Solusinya: <strong>tetapkan batasan</strong>, fokus pada hubungan, bukan hanya pada pasangan, jangan memberi imbalan pada perilaku yang tidak diinginkan, dan lakukan hal berbeda saat memulai hubungan baru.</p>
+<div class="ambil"><strong>Pelajaran:</strong> Batasan yang jelas bukan kekejaman. Ia fondasi hubungan yang sehat.</div>
+
+<h3>Bab 8: Dapatkan Seks yang Kamu Inginkan</h3>
+<div class="pull">…seks buruk tidak lebih baik daripada tanpa seks.<cite>Robert Glover, Bab 8</cite></div>
+<p>Hambatannya: menghindari situasi dan peluang seksual, berusaha menjadi kekasih yang “baik”, menyembunyikan perilaku seksual kompulsif, menekan energi hidup, dan menerima seks yang buruk. Glover menyarankan membicarakannya secara terbuka di tempat aman, mengambil tanggung jawab atas kepuasan sendiri, dan berani berkata “tidak” pada seks yang buruk.</p>
+<div class="ambil"><strong>Pelajaran:</strong> Keintiman membutuhkan kejujuran tentang apa yang kamu inginkan, bukan sekadar berusaha menyenangkan.</div>
+
+<h3>Bab 9: Dapatkan Hidup yang Kamu Inginkan</h3>
+<p>Di tempat kerja, Nice Guys cenderung mencoba melakukan semuanya dengan “benar”, mengerjakan semuanya sendiri, menyabotase diri, berpikir kekurangan, dan bertahan dalam sistem yang tak sehat tetapi akrab. Akar semuanya adalah <strong>ketakutan</strong>. Jalan keluarnya: menghadapi ketakutan itu dan mengejar passion serta potensi yang selama ini ditekan.</p>
+<div class="ambil"><strong>Pelajaran:</strong> Tentukan satu ketakutan yang selama ini menahanmu, lalu ambil langkah kecil menghadapinya.</div>
+
+<h2>Perbandingan: Nice Guy dan Pria yang Terintegrasi</h2>
+<div class="tabel-wrap">
+<table class="cmp">
+<thead><tr><th>Hal</th><th>Nice Guy</th><th>Pria yang terintegrasi</th></tr></thead>
+<tbody>
+<tr><td>Memberi</td><td>Memberi untuk mendapat.</td><td>Memberi bebas, meminta langsung.</td></tr>
+<tr><td>Kebutuhan</td><td>Berpura-pura tak butuh.</td><td>Menjadikannya prioritas.</td></tr>
+<tr><td>Konflik</td><td>Dihindari.</td><td>Dihadapi dan dikelola.</td></tr>
+<tr><td>Perasaan</td><td>Ditekan.</td><td>Diungkapkan.</td></tr>
+<tr><td>Kesalahan</td><td>Disembunyikan.</td><td>Diakui.</td></tr>
+<tr><td>Hubungan</td><td>Pasangan sebagai pusat emosi.</td><td>Batasan jelas dan identitas sendiri.</td></tr>
+<tr><td>Persetujuan</td><td>Dicari dari orang lain.</td><td>Datang dari dalam diri.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Tiga Pertanyaan untuk Merenung</h2>
+<ol class="pertanyaan">
+<li>Pemberian apa dalam hidupku yang sebenarnya menyimpan harapan balasan yang tak pernah kuucapkan?</li>
+<li>Kapan terakhir kali aku mengatakan “tidak” tanpa merasa bersalah?</li>
+<li>Apa yang kulakukan untuk diriku sendiri, selain memenuhi permintaan orang lain?</li>
+</ol>
+
+<h2>Penutup: Berhenti Meminta Izin untuk Menjadi Dirimu</h2>
+<div class="penutup">
+<p>Pesan buku ini sederhana: kamu tak perlu menjadi “baik” agar layak dicintai. Kebaikan sejati bersumber dari dirimu yang utuh, bukan dari rasa takut ditinggalkan. Perubahan itu bukan soal jadi kasar, melainkan jujur, bertanggung jawab atas kebutuhan sendiri, dan berani menetapkan batas.</p>
+<p>Glover menganjurkan membaca buku ini ulang dari awal dan mengerjakan latihannya, bukan sekadar membaca. Mulailah dari satu latihan kecil minggu ini. Dan jika pola lamamu terasa terlalu berat, temui terapis atau kelompok pendukung.</p>
+<div class="kutip">“Alat dan wawasan dalam buku ini berhasil!”<cite>Robert Glover, Epilog</cite></div>
+</div>
+
+</div>
+</div>
+</body>
+</html>
