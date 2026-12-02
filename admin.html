@@ -1059,7 +1059,8 @@
         $("doa-mode-group").classList.toggle("hide-doa", !isDoa);
         $("doa-sets-section").classList.toggle("hide-doa", !manual);
         $("html-upload-id").classList.toggle("hide-doa", manual);
-        $("wallpaper-section").classList.toggle("hide-doa", manual);
+        $("wallpaper-section").classList.toggle("hide-doa", isDoa); // Dzikir & Do'a tidak memakai blok wallpaper
+        $("core-group").classList.toggle("hide-doa", manual); // mode manual: deskripsi diambil dari Keutamaan
         if (manual && !$("doaSetsList").children.length) addDoaSet();
       }
       const ARAB_LATIN_RE = /[A-Za-z]/;
@@ -1117,6 +1118,14 @@
             virtue: el.querySelector(".doa-f-virtue").value.trim(),
           }))
           .filter((x) => x.title || x.arabic || x.latin || x.translation || x.virtue);
+      }
+      // Deskripsi kartu/Google/WhatsApp untuk mode manual: dari Keutamaan (cadangan: terjemahan, lalu judul) set yang terisi
+      function doaCoreFromSets(sets) {
+        const pick = (k) => (sets.find((x) => x[k]) || {})[k] || "";
+        const t = (pick("virtue") || pick("translation") || pick("title")).replace(/\s+/g, " ").trim();
+        if (t.length <= 160) return t;
+        const cut = t.slice(0, 160);
+        return cut.slice(0, Math.max(cut.lastIndexOf(" "), 100)).replace(/[\s,.;:]+$/, "") + "…";
       }
       function doaSetsHtml(sets) {
         const para = (cls, txt, extra) => (txt ? `  <p class="${cls}"${extra || ""}>${esc(txt).replace(/\n/g, "<br>")}</p>\n` : "");
@@ -1437,7 +1446,7 @@
             bookAuthor: $("bookAuthor").value,
             bookYear: $("bookYear").value,
             bookMainCategory: $("bookMainCategory").value,
-            bookCore: $("bookCore").value,
+            bookCore: isManualDoa() ? doaCoreFromSets(collectDoaSets()) : $("bookCore").value,
             bookReadTime: String(parseInt($("bookReadTime").value, 10) || ""),
           };
 
