@@ -255,6 +255,22 @@
         color-scheme: dark;
       }
 
+      .hide-doa { display: none !important; }
+      .doa-mode { display: flex; gap: 18px; flex-wrap: wrap; }
+      .doa-mode label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 500; cursor: pointer; }
+      .doa-mode input[type="radio"] { width: auto; margin: 0; }
+      .doa-set { background: #032a18; border: 1px solid #0f3020; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+      .doa-set-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+      .doa-set-head strong { color: #34d399; font-size: 15px; }
+      .doa-set label { display: block; margin: 10px 0 4px; }
+      .doa-set textarea { min-height: 70px; }
+      .doa-set textarea.doa-f-arab { min-height: 90px; font-size: 20px; direction: rtl; }
+      .doa-warn { display: none; color: #f59e0b; font-size: 12px; margin-top: 4px; }
+      .doa-btn { background: transparent; color: #34d399; border: 1px solid #34d399; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px; }
+      .doa-btn:hover { background: #34d39922; }
+      .doa-btn.danger { color: #f87171; border-color: #f87171; }
+      .doa-btn.danger:hover { background: #f8717122; }
+      .doa-btn:disabled { opacity: .4; cursor: not-allowed; }
       .btn-submit {
         background: #34d399;
         color: #020c06;
@@ -454,6 +470,25 @@
             <small style="display:block;margin-top:6px;color:#9ca3af;">Alamat artikel: <code>/artikel/<strong>slug</strong>/</code>. Setelah dipublikasikan sebaiknya jangan diubah (link yang sudah dibagikan tetap hidup).</small>
           </div>
 
+          <!-- DZIKIR & DO'A: pilihan upload file atau isi manual -->
+          <div id="doa-mode-group" class="form-group hide-doa">
+            <label>Cara mengisi artikel</label>
+            <div class="doa-mode">
+              <label><input type="radio" name="doaMode" value="upload" checked /> Upload file (.html)</label>
+              <label><input type="radio" name="doaMode" value="manual" /> Isi manual (set kolom do'a)</label>
+            </div>
+          </div>
+
+          <div id="doa-sets-section" class="form-group hide-doa" style="background: #032a18; border: 1px solid #0f3020; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
+            <h3 style="margin: 0 0 6px; font-size: 15px;">🤲 Set Do'a</h3>
+            <small style="display: block; margin-bottom: 12px; color: #9ca3af;">
+              Satu set = Judul, Isi (Arab), Latin, Terjemahan, Keutamaan. Klik "+ Tambah set" untuk do'a berikutnya.
+              Tombol Wallpaper di halaman memakai set pertama. Halaman dibuat otomatis dari semua set.
+            </small>
+            <div id="doaSetsList"></div>
+            <button type="button" class="doa-btn" id="addDoaSetBtn">+ Tambah set</button>
+          </div>
+
           <!-- INTI / PESAN UTAMA: tampil di semua tab (bukan hanya Book Summary) -->
           <!-- WALLPAPER: hanya untuk Quote & Nasehat dan Dzikir & Do'a -->
           <div id="wallpaper-section" class="form-group" style="display: none; background: #032a18; border: 1px solid #0f3020; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
@@ -581,7 +616,7 @@
             <small style="display:block;margin-top:8px;color:#9ca3af;">Gambar otomatis dikecilkan (maks. 600px) &amp; diubah ke JPG sebelum diunggah ke folder <code>images/</code>.</small>
           </div>
 
-          <div class="form-group" data-lang="id">
+          <div class="form-group" id="html-upload-id" data-lang="id">
             <label
               >Upload File Artikel Lengkap Format
               <strong>.html</strong> (Opsional)</label
@@ -1006,7 +1041,102 @@
         }[categoryName] || ["Inti / Pesan Utama", "Tuliskan ringkasan singkat..."];
         $("coreLabel").innerText = coreText[0];
         $("bookCore").placeholder = coreText[1];
+        applyDoaMode();
       }
+
+      // ---------- Dzikir & Do'a: upload file / isi manual ----------
+      const DOA_TYPE = "Dzikir & Do'a";
+      const getDoaMode = () => (document.querySelector('input[name="doaMode"]:checked') || {}).value || "upload";
+      const isManualDoa = () => $("postType").value === DOA_TYPE && getDoaMode() === "manual";
+      function setDoaMode(mode) {
+        const r = document.querySelector(`input[name="doaMode"][value="${mode}"]`);
+        if (r) r.checked = true;
+        applyDoaMode();
+      }
+      function applyDoaMode() {
+        const isDoa = $("postType").value === DOA_TYPE;
+        const manual = isDoa && getDoaMode() === "manual";
+        $("doa-mode-group").classList.toggle("hide-doa", !isDoa);
+        $("doa-sets-section").classList.toggle("hide-doa", !manual);
+        $("html-upload-id").classList.toggle("hide-doa", manual);
+        $("wallpaper-section").classList.toggle("hide-doa", manual);
+        if (manual && !$("doaSetsList").children.length) addDoaSet();
+      }
+      const ARAB_LATIN_RE = /[A-Za-z]/;
+      function renumberDoaSets() {
+        const sets = [...$("doaSetsList").children];
+        sets.forEach((el, i) => {
+          el.querySelector(".doa-num").textContent = "Set " + (i + 1) + (i === 0 ? " (dipakai untuk wallpaper)" : "");
+          el.querySelector(".doa-del").disabled = sets.length === 1;
+        });
+      }
+      function addDoaSet(d) {
+        d = d || {};
+        const el = document.createElement("div");
+        el.className = "doa-set";
+        el.innerHTML =
+          '<div class="doa-set-head"><strong class="doa-num"></strong><button type="button" class="doa-btn danger doa-del">Hapus set</button></div>' +
+          "<label>Judul</label>" +
+          '<input type="text" class="doa-f-title" placeholder="Contoh: Ayat Kursi" />' +
+          "<label>Isi / Deskripsi (hanya teks Arab)</label>" +
+          '<textarea class="doa-f-arab" dir="rtl" lang="ar" placeholder="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً ..."></textarea>' +
+          '<div class="doa-warn">Ada huruf Latin di kolom ini. Kolom ini khusus teks Arab.</div>' +
+          "<label>Tulisan Latin</label>" +
+          '<textarea class="doa-f-latin" placeholder="Rabbana atina fid-dunya hasanah ..."></textarea>' +
+          "<label>Terjemahan</label>" +
+          '<textarea class="doa-f-trans" placeholder="Ya Tuhan kami, berilah kami kebaikan di dunia ..."></textarea>' +
+          "<label>Keutamaan</label>" +
+          '<textarea class="doa-f-virtue" placeholder="Keutamaan atau pahala membaca do\'a ini..."></textarea>';
+        el.querySelector(".doa-f-title").value = d.title || "";
+        el.querySelector(".doa-f-arab").value = d.arabic || "";
+        el.querySelector(".doa-f-latin").value = d.latin || "";
+        el.querySelector(".doa-f-trans").value = d.translation || "";
+        el.querySelector(".doa-f-virtue").value = d.virtue || "";
+        const arab = el.querySelector(".doa-f-arab");
+        const warn = el.querySelector(".doa-warn");
+        const check = () => { warn.style.display = ARAB_LATIN_RE.test(arab.value) ? "block" : "none"; };
+        arab.addEventListener("input", check);
+        check();
+        el.querySelector(".doa-del").addEventListener("click", () => {
+          if ($("doaSetsList").children.length > 1) { el.remove(); renumberDoaSets(); }
+        });
+        $("doaSetsList").appendChild(el);
+        renumberDoaSets();
+      }
+      function setDoaSets(list) {
+        $("doaSetsList").innerHTML = "";
+        (Array.isArray(list) && list.length ? list : [{}]).forEach(addDoaSet);
+      }
+      function collectDoaSets() {
+        return [...$("doaSetsList").children]
+          .map((el) => ({
+            title: el.querySelector(".doa-f-title").value.trim(),
+            arabic: el.querySelector(".doa-f-arab").value.trim(),
+            latin: el.querySelector(".doa-f-latin").value.trim(),
+            translation: el.querySelector(".doa-f-trans").value.trim(),
+            virtue: el.querySelector(".doa-f-virtue").value.trim(),
+          }))
+          .filter((x) => x.title || x.arabic || x.latin || x.translation || x.virtue);
+      }
+      function doaSetsHtml(sets) {
+        const para = (cls, txt, extra) => (txt ? `  <p class="${cls}"${extra || ""}>${esc(txt).replace(/\n/g, "<br>")}</p>\n` : "");
+        return sets
+          .map(
+            (x) =>
+              `<section class="doa-block doa-set">\n` +
+              (x.title ? `  <h2 class="doa-judul">${esc(x.title)}</h2>\n` : "") +
+              para("doa-arab", x.arabic, ' dir="rtl" lang="ar"') +
+              para("doa-latin", x.latin) +
+              para("doa-arti", x.translation) +
+              (x.virtue ? `  <div class="doa-keutamaan"><span class="doa-keutamaan-label">Keutamaan</span>${para("doa-keutamaan-isi", x.virtue)}  </div>\n` : "") +
+              `</section>\n`
+          )
+          .join("");
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll('input[name="doaMode"]').forEach((r) => r.addEventListener("change", applyDoaMode));
+        $("addDoaSetBtn").addEventListener("click", () => addDoaSet());
+      });
 
       // Tab bahasa: tampilkan kolom Indonesia atau Inggris (kolom bersama tidak ikut berubah)
       function switchLang(lang) {
@@ -1081,6 +1211,8 @@
         $("postSlug").value = "";
         $("postDate").value = todayISO();
         ["wpArabic", "wpLatin", "wpTranslation", "wpSource"].forEach((id) => ($(id).value = ""));
+        $("doaSetsList").innerHTML = "";
+        setDoaMode("upload");
         $("mainTitle").innerText = "Panel Admin Postingan";
         $("submitBtn").innerText = `Simpan & Upload Postingan ${activeTab}`;
         updateCoreCount();
@@ -1344,15 +1476,30 @@
           if (enOn && !en.coreMessage && meta.en) delete meta.en.coreMessage;
 
           // Wallpaper (hanya Quote & Nasehat / Dzikir & Do'a)
-          const wp = {
-            arabic: $("wpArabic").value.trim(),
-            latin: $("wpLatin").value.trim(),
-            translation: $("wpTranslation").value.trim(),
-            source: $("wpSource").value.trim(),
-          };
+          const manualDoa = isManualDoa();
+          let doaSets = [];
+          if (manualDoa) {
+            doaSets = collectDoaSets();
+            if (!doaSets.length) throw new Error("Isi minimal satu set do'a (judul atau teks).");
+            const bad = doaSets.findIndex((x) => ARAB_LATIN_RE.test(x.arabic));
+            if (bad >= 0 && !confirm(`Kolom Isi (Arab) pada Set ${bad + 1} berisi huruf Latin. Tetap simpan?`)) {
+              throw new Error("Dibatalkan. Periksa kolom Arab.");
+            }
+          }
+          const first = doaSets[0] || {};
+          const wp = manualDoa
+            ? { arabic: first.arabic || "", latin: first.latin || "", translation: first.translation || "", source: "" }
+            : {
+                arabic: $("wpArabic").value.trim(),
+                latin: $("wpLatin").value.trim(),
+                translation: $("wpTranslation").value.trim(),
+                source: $("wpSource").value.trim(),
+              };
           const wpOn = (postType === "Quote & Nasehat" || postType === "Dzikir & Do'a") && !!(wp.arabic || wp.latin || wp.translation);
           if (wpOn) meta.wallpaper = wp;
           else delete meta.wallpaper;
+          if (manualDoa) meta.doaSets = doaSets;
+          else if ($("postFullContent").value) delete meta.doaSets; // file baru diupload: set lama tidak dipakai lagi
 
           // Gambar share 1200x630 untuk pratinjau tautan (WhatsApp, Telegram, dll.)
           submitBtn.innerText = "Membuat gambar share...";
@@ -1407,7 +1554,7 @@
               });
             }
           }
-          const body = $("postFullContent").value;
+          const body = manualDoa ? doaSetsHtml(doaSets) : $("postFullContent").value;
           if (body) files.push({ path: `${POSTS_DIR}/${slug}.html`, content: body });
           else if (!isEdit) files.push({ path: `${POSTS_DIR}/${slug}.html`, content: wpOn ? doaBodyHtml(wp) : `<p>${esc(bookData.bookCore || title)}</p>\n` });
 
@@ -1473,6 +1620,13 @@
           $("wpLatin").value = wpd.latin || "";
           $("wpTranslation").value = wpd.translation || "";
           $("wpSource").value = wpd.source || "";
+          if (post.type === DOA_TYPE && Array.isArray(post.doaSets) && post.doaSets.length) {
+            setDoaSets(post.doaSets);
+            setDoaMode("manual");
+          } else {
+            $("doaSetsList").innerHTML = "";
+            setDoaMode("upload");
+          }
 
           selectedImageFile = null;
           $("postCoverFile").value = "";

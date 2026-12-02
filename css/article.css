@@ -623,6 +623,44 @@ html.focus-mode .article-layout {
   margin: 0;
 }
 
+/* Set do'a dari admin (mode isi manual) */
+.doa-set {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(245, 184, 46, 0.35);
+}
+.doa-set:last-child {
+  border-bottom: 0;
+}
+.doa-set .doa-judul {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: #f5b82e;
+  margin: 0 0 12px;
+}
+.doa-keutamaan {
+  text-align: left;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid #f5b82e;
+  background: rgba(245, 184, 46, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+.doa-keutamaan-label {
+  display: block;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f5b82e;
+  margin-bottom: 4px;
+}
+.doa-keutamaan-isi {
+  margin: 0;
+}
+
 @media (max-width: 640px) {
   .wp-panel {
     grid-template-columns: 1fr;
