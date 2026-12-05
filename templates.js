@@ -45,7 +45,7 @@ const STR = {
     all: 'Semua',
     search: 'Cari tulisan atau buku...',
     searchAria: 'Cari tulisan',
-    heroCopy: 'Catatan tentang iman, kehidupan, buku, dan proses menjadi manusia yang lebih baik.',
+    heroCopy: 'Gagasan yang layak dipahami. Ilmu yang layak diamalkan.',
     yt: (n) => `Konten ${n}`,
     ytText: (n) => `Website ini menjadi rumah untuk tulisan dan catatan yang melengkapi konten video ${n}.`,
     welcome: (n) => `Selamat datang di ${n}.`,
@@ -84,7 +84,7 @@ const STR = {
     all: 'All',
     search: 'Search posts or books...',
     searchAria: 'Search posts',
-    heroCopy: 'Notes on faith, life, books, and the process of becoming a better person.',
+    heroCopy: 'Ideas worth understanding. Lessons worth applying.',
     yt: (n) => `${n} Content`,
     ytText: (n) => `This website is a home for the writing and notes that complement ${n}'s video content.`,
     welcome: (n) => `Welcome to ${n}.`,
@@ -281,7 +281,7 @@ function homePage(cfg, data, lang = 'id') {
 
       <section class="hero container">
         <p class="eyebrow">${esc(cfg.siteName.toUpperCase())}</p>
-        <h1>Notes from <em>Becoming.</em></h1>
+        <h1>Learn. Reflect. <em>Apply.</em></h1>
         <p class="hero-copy">${S.heroCopy}</p>
         <div class="hero-actions">
           <a class="button" href="#categories">Explore writing</a>
