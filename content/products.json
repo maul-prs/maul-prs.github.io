@@ -1,0 +1,26 @@
+[
+  {
+    "id": "jurnal-ibadah",
+    "status": "soon",
+    "title": "Jurnal Ibadah",
+    "titleEn": "Worship Journal",
+    "desc": "Lembar catatan harian untuk membantu menjaga konsistensi ibadah dan bermuhasabah.",
+    "descEn": "A daily journal to help you stay consistent in worship and self-reflection."
+  },
+  {
+    "id": "jurnal-refleksi",
+    "status": "soon",
+    "title": "Jurnal Refleksi",
+    "titleEn": "Reflection Journal",
+    "desc": "Pertanyaan dan ruang tulis untuk merenungkan pelajaran hidup sehari-hari.",
+    "descEn": "Prompts and space to reflect on everyday life lessons."
+  },
+  {
+    "id": "workbook",
+    "status": "soon",
+    "title": "Workbook Pengembangan Diri",
+    "titleEn": "Self-Development Workbook",
+    "desc": "Latihan praktis untuk menerapkan ide dari buku-buku yang diringkas di sini.",
+    "descEn": "Practical exercises for applying ideas from the books summarized here."
+  }
+]

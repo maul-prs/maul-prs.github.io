@@ -489,6 +489,50 @@ function main() {
     });
   }
 
+  /* 4b. Halaman statis: Tentang, Privasi, Produk (isi di content/pages/ dan content/products.json) */
+  const readPage = (name) => {
+    try { return fs.readFileSync(path.join(ROOT, 'content', 'pages', name), 'utf8'); } catch (e) { return ''; }
+  };
+  const STATIC_PAGES = [
+    {
+      file: 'tentang',
+      id: { path: '/tentang/', heading: 'Tentang Maul Prs', crumb: 'Tentang', title: `Tentang — ${cfg.siteName}`, description: 'Tentang Maul Prs: ruang untuk belajar, merenung, dan menerapkan ide dari buku, dzikir dan do\'a, cerita inspirasi, serta nasehat.' },
+      en: { path: '/en/about/', heading: 'About Maul Prs', crumb: 'About', title: `About — ${cfg.siteName}`, description: 'About Maul Prs: a place to learn, reflect, and apply ideas from books, dhikr and du\'a, inspiring stories, and advice.' },
+    },
+    {
+      file: 'privasi',
+      id: { path: '/privasi/', heading: 'Kebijakan Privasi', crumb: 'Privasi', title: `Kebijakan Privasi — ${cfg.siteName}`, description: `Bagaimana ${cfg.siteName} memperlakukan data pengunjung.` },
+      en: { path: '/en/privacy/', heading: 'Privacy Policy', crumb: 'Privacy', title: `Privacy Policy — ${cfg.siteName}`, description: `How ${cfg.siteName} treats visitor data.` },
+    },
+  ];
+  for (const pg of STATIC_PAGES) {
+    const htmlId = readPage(pg.file + '.html');
+    if (!htmlId) continue;
+    const htmlEn = enOn ? readPage(pg.file + '.en.html') : '';
+    const alt = { id: pg.id.path, en: htmlEn ? pg.en.path : null };
+    const versions = [['id', htmlId], ...(htmlEn ? [['en', htmlEn]] : [])];
+    for (const [lang, html] of versions) {
+      const x = pg[lang];
+      write(x.path.replace(/^\//, '') + 'index.html', T.contentPage(cfg, { lang, alt, title: x.title, description: x.description, heading: x.heading, crumb: x.crumb, path: x.path, html }));
+      sitemapExtra.push({ loc: x.path, alt: htmlEn ? alt : null });
+    }
+  }
+  let productList = [];
+  try { productList = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'products.json'), 'utf8')); } catch (e) { productList = []; }
+  if (Array.isArray(productList) && productList.length) {
+    const PR = {
+      id: { path: '/produk/', heading: 'Produk Digital', crumb: 'Produk', intro: 'Sedang saya siapkan beberapa produk digital untuk membantu belajar, beribadah, dan berefleksi. Belum ada yang dijual. Saat sudah siap, produknya akan diumumkan di halaman ini.' },
+      en: { path: '/en/products/', heading: 'Digital Products', crumb: 'Products', intro: "I'm preparing a few digital products to support learning, worship, and reflection. Nothing is for sale yet. When they're ready, they'll be announced on this page." },
+    };
+    const alt = { id: PR.id.path, en: enOn ? PR.en.path : null };
+    for (const lang of enOn ? ['id', 'en'] : ['id']) {
+      const x = PR[lang];
+      const products = productList.map((p) => ({ status: p.status, url: p.url, price: p.price, title: lang === 'en' ? p.titleEn || p.title : p.title, desc: lang === 'en' ? p.descEn || p.desc : p.desc }));
+      write(x.path.replace(/^\//, '') + 'index.html', T.productsPage(cfg, { lang, alt, title: `${x.heading} — ${cfg.siteName}`, heading: x.heading, crumb: x.crumb, intro: x.intro, path: x.path, products }));
+      sitemapExtra.push({ loc: x.path, alt: enOn ? alt : null });
+    }
+  }
+
   /* 5. Sitemap, RSS, robots, 404, redirect link lama */
   const pair = (a, b) => (b ? { id: a, en: b } : null);
   const urls = [

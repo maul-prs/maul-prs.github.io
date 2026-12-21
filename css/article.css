@@ -725,3 +725,24 @@ html.focus-mode .article-layout {
     font-size: 11.5px;
   }
 }
+
+/* Rujukan do'a (mode isi manual) */
+.doa-rujukan {
+  text-align: left;
+  margin: 10px 0 0;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+.doa-rujukan-label {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+.doa-rujukan-isi {
+  display: inline;
+  margin: 0;
+}

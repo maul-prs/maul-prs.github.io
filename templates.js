@@ -210,12 +210,17 @@ function header(cfg, variant, ctx = {}) {
     </header>`;
 }
 
+const PAGE_PATHS = {
+  id: { about: '/tentang/', products: '/produk/', privacy: '/privasi/', aboutLabel: 'Tentang', productsLabel: 'Produk', privacyLabel: 'Privasi' },
+  en: { about: '/en/about/', products: '/en/products/', privacy: '/en/privacy/', aboutLabel: 'About', productsLabel: 'Products', privacyLabel: 'Privacy' },
+};
+
 function footer(cfg, lang = 'id') {
   const S = STR[lang];
   return `    <footer class="site-footer">
       <div class="container">
         <span>© ${new Date().getFullYear()} ${esc(cfg.siteName)} — ${esc(cfg.tagline)}</span>
-        <span><a href="${lang === 'en' ? '/en/arsip/' : '/arsip/'}">${S.allPosts}</a> · <a href="/feed.xml">RSS</a></span>
+        <span class="footer-links"><a href="${lang === 'en' ? '/en/arsip/' : '/arsip/'}">${S.allPosts}</a> · <a href="${PAGE_PATHS[lang].about}">${PAGE_PATHS[lang].aboutLabel}</a> · <a href="${PAGE_PATHS[lang].products}">${PAGE_PATHS[lang].productsLabel}</a> · <a href="${PAGE_PATHS[lang].privacy}">${PAGE_PATHS[lang].privacyLabel}</a> · <a href="/feed.xml">RSS</a></span>
       </div>
     </footer>`;
 }
@@ -269,7 +274,7 @@ function youtubeEmbedUrl(cfg) {
 
 function homePage(cfg, data, lang = 'id') {
   const S = STR[lang];
-  const filters = ['Book Summary', 'Quote & Nasehat', "Dzikir & Do'a", 'Cerita Inspirasi', ...data.extraTypes];
+  const filters = ['Book Summary', "Dzikir & Do'a", 'Cerita Inspirasi', 'Quote & Nasehat', ...data.extraTypes];
   const filterBtns = filters
     .map((t) => `<button class="filter-btn" type="button" data-cat="${esc(t)}">${emojiFor(t)} ${esc(typeLabel(t, lang))}</button>`)
     .join('\n            ');
@@ -380,6 +385,60 @@ ${footer(cfg, lang)}`;
     scripts: ['/js/reading.js'],
     body,
   });
+}
+
+/* ---------- Halaman statis (Tentang, Privasi) & Produk ---------- */
+function contentPage(cfg, o) {
+  const lang = o.lang || 'id';
+  const S = STR[lang];
+  const body = `${header(cfg, 'home', { lang, alt: o.alt })}
+
+    <main class="container archive-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="${lang === 'en' ? '/en/' : '/'}">${S.home}</a> / ${esc(o.crumb)}</nav>
+      <h1 class="archive-title">${esc(o.heading)}</h1>
+      <div class="page-prose">
+${o.html}
+      </div>
+    </main>
+
+${footer(cfg, lang)}`;
+  return layout({ cfg, lang, alt: o.alt, title: o.title, description: o.description, canonical: cfg.siteUrl + o.path, body });
+}
+
+const PRODUCT_STR = {
+  id: { soon: 'Dalam persiapan', available: 'Tersedia', view: 'Lihat produk →', cta: 'Ingin dikabari saat produk pertama siap?', subscribe: 'Berlangganan' },
+  en: { soon: 'In preparation', available: 'Available', view: 'View product →', cta: 'Want to know when the first product is ready?', subscribe: 'Subscribe' },
+};
+function productsPage(cfg, o) {
+  const lang = o.lang || 'id';
+  const S = STR[lang];
+  const P = PRODUCT_STR[lang];
+  const cards = o.products
+    .map((p) => {
+      const ok = p.status === 'available';
+      return `        <article class="product-card">
+          <span class="product-badge${ok ? ' available' : ''}">${ok ? P.available : P.soon}</span>
+          <h2>${esc(p.title)}</h2>
+          <p>${esc(p.desc)}</p>${ok && p.price ? `\n          <p class="product-price">${esc(p.price)}</p>` : ''}${ok && p.url ? `\n          <a class="button" href="${esc(p.url)}" rel="noopener">${P.view}</a>` : ''}
+        </article>`;
+    })
+    .join('\n');
+  const cta = cfg.subscribeUrl
+    ? `\n      <p class="product-cta">${P.cta} <a class="button" href="${esc(cfg.subscribeUrl)}">${P.subscribe}</a></p>`
+    : '';
+  const body = `${header(cfg, 'home', { lang, alt: o.alt })}
+
+    <main class="container archive-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="${lang === 'en' ? '/en/' : '/'}">${S.home}</a> / ${esc(o.crumb)}</nav>
+      <h1 class="archive-title">${esc(o.heading)}</h1>
+      <p class="archive-intro">${esc(o.intro)}</p>
+      <div class="product-grid">
+${cards}
+      </div>${cta}
+    </main>
+
+${footer(cfg, lang)}`;
+  return layout({ cfg, lang, alt: o.alt, title: o.title, description: o.intro, canonical: cfg.siteUrl + o.path, body });
 }
 
 /* ---------- Halaman artikel ---------- */
@@ -590,4 +649,4 @@ function legacyRedirectPage(cfg) {
 `;
 }
 
-module.exports = { esc, emojiFor, typeLabel, layout, homePage, listPage, articlePage, notFoundPage, legacyRedirectPage, pager, card };
+module.exports = { esc, emojiFor, typeLabel, layout, homePage, listPage, contentPage, productsPage, articlePage, notFoundPage, legacyRedirectPage, pager, card };

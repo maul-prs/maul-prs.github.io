@@ -376,9 +376,6 @@
             >
               📚 Book Summary
             </button>
-            <button class="tab-btn" onclick="switchTab('Quote & Nasehat', event)">
-              💡 Quote & Nasehat
-            </button>
             <button class="tab-btn" onclick="switchTab('Dzikir & Do\'a', event)">
               🤲 Dzikir & Do'a
             </button>
@@ -387,6 +384,9 @@
               onclick="switchTab('Cerita Inspirasi', event)"
             >
               ✨ Cerita Inspirasi
+            </button>
+            <button class="tab-btn" onclick="switchTab('Quote & Nasehat', event)">
+              💡 Quote & Nasehat
             </button>
           </div>
           <span class="tab-sep" aria-hidden="true">||</span>
@@ -1087,12 +1087,15 @@
           "<label>Terjemahan</label>" +
           '<textarea class="doa-f-trans" placeholder="Ya Tuhan kami, berilah kami kebaikan di dunia ..."></textarea>' +
           "<label>Keutamaan</label>" +
-          '<textarea class="doa-f-virtue" placeholder="Keutamaan atau pahala membaca do\'a ini..."></textarea>';
+          '<textarea class="doa-f-virtue" placeholder="Keutamaan atau pahala membaca do\'a ini..."></textarea>' +
+          "<label>Rujukan (dalil / sumber)</label>" +
+          '<textarea class="doa-f-ref" placeholder="Contoh: HR. Bukhari no. ... atau QS. Al-Baqarah: 255"></textarea>';
         el.querySelector(".doa-f-title").value = d.title || "";
         el.querySelector(".doa-f-arab").value = d.arabic || "";
         el.querySelector(".doa-f-latin").value = d.latin || "";
         el.querySelector(".doa-f-trans").value = d.translation || "";
         el.querySelector(".doa-f-virtue").value = d.virtue || "";
+        el.querySelector(".doa-f-ref").value = d.reference || "";
         const arab = el.querySelector(".doa-f-arab");
         const warn = el.querySelector(".doa-warn");
         const check = () => { warn.style.display = ARAB_LATIN_RE.test(arab.value) ? "block" : "none"; };
@@ -1116,8 +1119,9 @@
             latin: el.querySelector(".doa-f-latin").value.trim(),
             translation: el.querySelector(".doa-f-trans").value.trim(),
             virtue: el.querySelector(".doa-f-virtue").value.trim(),
+            reference: el.querySelector(".doa-f-ref").value.trim(),
           }))
-          .filter((x) => x.title || x.arabic || x.latin || x.translation || x.virtue);
+          .filter((x) => x.title || x.arabic || x.latin || x.translation || x.virtue || x.reference);
       }
       // Deskripsi kartu/Google/WhatsApp untuk mode manual: dari Keutamaan (cadangan: terjemahan, lalu judul) set yang terisi
       function doaCoreFromSets(sets) {
@@ -1138,6 +1142,7 @@
               para("doa-latin", x.latin) +
               para("doa-arti", x.translation) +
               (x.virtue ? `  <div class="doa-keutamaan"><span class="doa-keutamaan-label">Keutamaan</span>${para("doa-keutamaan-isi", x.virtue)}  </div>\n` : "") +
+              (x.reference ? `  <div class="doa-rujukan"><span class="doa-rujukan-label">Rujukan</span>${para("doa-rujukan-isi", x.reference)}  </div>\n` : "") +
               `</section>\n`
           )
           .join("");
